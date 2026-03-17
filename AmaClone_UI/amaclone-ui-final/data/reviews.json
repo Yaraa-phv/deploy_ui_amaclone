@@ -1,0 +1,113 @@
+{
+  "1": [
+    {
+      "id": "r1",
+      "productId": "1",
+      "userName": "John Smith",
+      "rating": 5,
+      "title": "Excellent sound quality!",
+      "comment": "These headphones are amazing! The noise cancellation works perfectly and the battery lasts forever. Highly recommend!",
+      "date": "2024-01-15",
+      "verified": true,
+      "helpful": 234
+    },
+    {
+      "id": "r2",
+      "productId": "1",
+      "userName": "Sarah Johnson",
+      "rating": 4,
+      "title": "Great but a bit heavy",
+      "comment": "Sound quality is excellent and the ANC is top-notch. Only downside is they're a bit heavy for long sessions.",
+      "date": "2024-01-10",
+      "verified": true,
+      "helpful": 89
+    },
+    {
+      "id": "r3",
+      "productId": "1",
+      "userName": "Mike Davis",
+      "rating": 5,
+      "title": "Best purchase this year",
+      "comment": "Worth every penny. The comfort, sound quality, and battery life are all exceptional.",
+      "date": "2024-01-05",
+      "verified": true,
+      "helpful": 156
+    }
+  ],
+  "2": [
+    {
+      "id": "r4",
+      "productId": "2",
+      "userName": "Emma Wilson",
+      "rating": 5,
+      "title": "Perfect fitness companion",
+      "comment": "Tracks everything I need and syncs perfectly with my phone. Love the design!",
+      "date": "2024-01-18",
+      "verified": true,
+      "helpful": 312
+    },
+    {
+      "id": "r5",
+      "productId": "2",
+      "userName": "David Brown",
+      "rating": 4,
+      "title": "Great features",
+      "comment": "Does everything it promises. Battery life could be better but overall very satisfied.",
+      "date": "2024-01-12",
+      "verified": true,
+      "helpful": 145
+    }
+  ],
+  "3": [
+    {
+      "id": "r6",
+      "productId": "3",
+      "userName": "Robert Taylor",
+      "rating": 5,
+      "title": "Professional quality",
+      "comment": "As a professional photographer, this camera meets all my needs. Image quality is stunning!",
+      "date": "2024-01-20",
+      "verified": true,
+      "helpful": 421
+    }
+  ],
+  "4": [
+    {
+      "id": "r7",
+      "productId": "4",
+      "userName": "Lisa Anderson",
+      "rating": 5,
+      "title": "Back pain gone!",
+      "comment": "After switching to this chair, my back pain has significantly reduced. Great investment!",
+      "date": "2024-01-16",
+      "verified": true,
+      "helpful": 267
+    }
+  ],
+  "5": [
+    {
+      "id": "r8",
+      "productId": "5",
+      "userName": "Tom Harris",
+      "rating": 4,
+      "title": "Nice design",
+      "comment": "Looks great in my living room. Assembly was easy and it's very sturdy.",
+      "date": "2024-01-14",
+      "verified": true,
+      "helpful": 98
+    }
+  ],
+  "6": [
+    {
+      "id": "r9",
+      "productId": "6",
+      "userName": "Jennifer Lee",
+      "rating": 5,
+      "title": "Luxury at its best",
+      "comment": "The leather quality is exceptional. Worth every dollar!",
+      "date": "2024-01-19",
+      "verified": true,
+      "helpful": 189
+    }
+  ]
+}

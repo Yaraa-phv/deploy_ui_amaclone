@@ -1,0 +1,78 @@
+[
+  {
+    "id": "ORD-2024-001",
+    "date": "2024-01-15",
+    "status": "Delivered",
+    "total": 299.99,
+    "items": [
+      {
+        "productId": "1",
+        "name": "Premium Wireless Headphones",
+        "quantity": 1,
+        "price": 299.99,
+        "image": "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg"
+      }
+    ],
+    "shippingAddress": {
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001",
+      "country": "USA"
+    }
+  },
+  {
+    "id": "ORD-2024-002",
+    "date": "2024-01-10",
+    "status": "Shipped",
+    "total": 549.98,
+    "items": [
+      {
+        "productId": "4",
+        "name": "Ergonomic Office Chair",
+        "quantity": 1,
+        "price": 349.99,
+        "image": "https://images.pexels.com/photos/1957478/pexels-photo-1957478.jpeg"
+      },
+      {
+        "productId": "5",
+        "name": "Modern Coffee Table",
+        "quantity": 1,
+        "price": 199.99,
+        "image": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg"
+      }
+    ],
+    "shippingAddress": {
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001",
+      "country": "USA"
+    }
+  },
+  {
+    "id": "ORD-2024-003",
+    "date": "2024-01-05",
+    "status": "Processing",
+    "total": 89.99,
+    "items": [
+      {
+        "productId": "7",
+        "name": "Men's Casual Sneakers",
+        "quantity": 1,
+        "price": 89.99,
+        "image": "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg"
+      }
+    ],
+    "shippingAddress": {
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001",
+      "country": "USA"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "electronics",
+    "name": "Electronics",
+    "image": "https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg",
+    "description": "Latest gadgets and electronic devices"
+  },
+  {
+    "id": "furniture",
+    "name": "Furniture",
+    "image": "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg",
+    "description": "Stylish furniture for your home and office"
+  },
+  {
+    "id": "fashion",
+    "name": "Fashion",
+    "image": "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg",
+    "description": "Trendy clothing and accessories"
+  },
+  {
+    "id": "food",
+    "name": "Food & Beverages",
+    "image": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg",
+    "description": "Organic and gourmet food products"
+  },
+  {
+    "id": "sports",
+    "name": "Sports & Outdoors",
+    "image": "https://images.pexels.com/photos/3490348/pexels-photo-3490348.jpeg",
+    "description": "Fitness equipment and outdoor gear"
+  },
+  {
+    "id": "books",
+    "name": "Books",
+    "image": "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg",
+    "description": "Bestsellers and educational books"
+  }
+]

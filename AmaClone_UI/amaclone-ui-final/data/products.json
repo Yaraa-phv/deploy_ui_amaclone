@@ -1,0 +1,301 @@
+[
+  {
+    "id": "1",
+    "name": "Premium Wireless Headphones",
+    "price": 299.99,
+    "originalPrice": 399.99,
+    "category": "Electronics",
+    "categoryId": "electronics",
+    "rating": 4.5,
+    "reviews": 1234,
+    "image": "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg",
+      "https://images.pexels.com/photos/8000618/pexels-photo-8000618.jpeg",
+      "https://images.pexels.com/photos/3587478/pexels-photo-3587478.jpeg"
+    ],
+    "description": "Experience premium sound quality with these wireless over-ear headphones featuring active noise cancellation, 30-hour battery life, and premium comfort padding.",
+    "features": [
+      "Active Noise Cancellation",
+      "30-hour battery life",
+      "Premium comfort padding",
+      "Bluetooth 5.0",
+      "Fast charging support"
+    ],
+    "inStock": true,
+    "brand": "AudioPro"
+  },
+  {
+    "id": "2",
+    "name": "Smart Watch Series 5",
+    "price": 399.99,
+    "originalPrice": 499.99,
+    "category": "Electronics",
+    "categoryId": "electronics",
+    "rating": 4.7,
+    "reviews": 2341,
+    "image": "https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg",
+      "https://images.pexels.com/photos/393047/pexels-photo-393047.jpeg"
+    ],
+    "description": "Stay connected with this advanced smartwatch featuring health tracking, GPS, water resistance, and seamless smartphone integration.",
+    "features": [
+      "Heart rate monitoring",
+      "GPS tracking",
+      "Water resistant up to 50m",
+      "7-day battery life",
+      "Fitness tracking"
+    ],
+    "inStock": true,
+    "brand": "TechTime"
+  },
+  {
+    "id": "3",
+    "name": "Professional DSLR Camera",
+    "price": 1299.99,
+    "originalPrice": 1599.99,
+    "category": "Electronics",
+    "categoryId": "electronics",
+    "rating": 4.8,
+    "reviews": 567,
+    "image": "https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg",
+      "https://images.pexels.com/photos/51383/photo-camera-subject-photographer-51383.jpeg"
+    ],
+    "description": "Capture stunning photos with this professional-grade DSLR camera featuring a 24MP sensor, 4K video recording, and advanced autofocus system.",
+    "features": [
+      "24MP full-frame sensor",
+      "4K video recording",
+      "Advanced autofocus",
+      "Weather-sealed body",
+      "Dual card slots"
+    ],
+    "inStock": true,
+    "brand": "PhotoMax"
+  },
+  {
+    "id": "4",
+    "name": "Ergonomic Office Chair",
+    "price": 349.99,
+    "originalPrice": 449.99,
+    "category": "Furniture",
+    "categoryId": "furniture",
+    "rating": 4.6,
+    "reviews": 892,
+    "image": "https://images.pexels.com/photos/1957478/pexels-photo-1957478.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1957478/pexels-photo-1957478.jpeg",
+      "https://images.pexels.com/photos/667838/pexels-photo-667838.jpeg"
+    ],
+    "description": "Work comfortably all day with this premium ergonomic office chair featuring adjustable lumbar support, armrests, and breathable mesh back.",
+    "features": [
+      "Adjustable lumbar support",
+      "Breathable mesh back",
+      "360-degree swivel",
+      "Height adjustable",
+      "Weight capacity: 300 lbs"
+    ],
+    "inStock": true,
+    "brand": "ComfortSeating"
+  },
+  {
+    "id": "5",
+    "name": "Modern Coffee Table",
+    "price": 199.99,
+    "originalPrice": 279.99,
+    "category": "Furniture",
+    "categoryId": "furniture",
+    "rating": 4.4,
+    "reviews": 445,
+    "image": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg",
+      "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg"
+    ],
+    "description": "Elevate your living room with this sleek modern coffee table featuring a tempered glass top and solid wood legs.",
+    "features": [
+      "Tempered glass top",
+      "Solid wood legs",
+      "Easy assembly",
+      "Dimensions: 48 x 24 x 18 inches",
+      "Weight: 45 lbs"
+    ],
+    "inStock": true,
+    "brand": "ModernHome"
+  },
+  {
+    "id": "6",
+    "name": "Luxury Leather Handbag",
+    "price": 249.99,
+    "originalPrice": 349.99,
+    "category": "Fashion",
+    "categoryId": "fashion",
+    "rating": 4.7,
+    "reviews": 678,
+    "image": "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg",
+      "https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg"
+    ],
+    "description": "Carry your essentials in style with this genuine leather handbag featuring multiple compartments and a detachable shoulder strap.",
+    "features": [
+      "Genuine leather",
+      "Multiple compartments",
+      "Detachable shoulder strap",
+      "Gold-tone hardware",
+      "Dust bag included"
+    ],
+    "inStock": true,
+    "brand": "LuxeStyle"
+  },
+  {
+    "id": "7",
+    "name": "Men's Casual Sneakers",
+    "price": 89.99,
+    "originalPrice": 129.99,
+    "category": "Fashion",
+    "categoryId": "fashion",
+    "rating": 4.5,
+    "reviews": 1123,
+    "image": "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg",
+      "https://images.pexels.com/photos/1240892/pexels-photo-1240892.jpeg"
+    ],
+    "description": "Step out in comfort and style with these versatile casual sneakers featuring breathable mesh and cushioned sole.",
+    "features": [
+      "Breathable mesh upper",
+      "Cushioned insole",
+      "Rubber sole",
+      "Available in multiple colors",
+      "Lightweight design"
+    ],
+    "inStock": true,
+    "brand": "UrbanStep"
+  },
+  {
+    "id": "8",
+    "name": "Organic Green Tea Set",
+    "price": 24.99,
+    "originalPrice": 34.99,
+    "category": "Food & Beverages",
+    "categoryId": "food",
+    "rating": 4.8,
+    "reviews": 2456,
+    "image": "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg",
+      "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg"
+    ],
+    "description": "Enjoy the pure taste of organic green tea with this premium collection featuring 100 tea bags of various flavors.",
+    "features": [
+      "100% organic",
+      "100 tea bags",
+      "Multiple flavors",
+      "No artificial additives",
+      "Eco-friendly packaging"
+    ],
+    "inStock": true,
+    "brand": "PureLeaf"
+  },
+  {
+    "id": "9",
+    "name": "Yoga Mat Premium",
+    "price": 49.99,
+    "originalPrice": 69.99,
+    "category": "Sports",
+    "categoryId": "sports",
+    "rating": 4.6,
+    "reviews": 789,
+    "image": "https://images.pexels.com/photos/3822621/pexels-photo-3822621.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/3822621/pexels-photo-3822621.jpeg",
+      "https://images.pexels.com/photos/4056535/pexels-photo-4056535.jpeg"
+    ],
+    "description": "Practice yoga in comfort with this premium non-slip yoga mat featuring extra cushioning and eco-friendly materials.",
+    "features": [
+      "Non-slip surface",
+      "Extra thick 6mm",
+      "Eco-friendly TPE material",
+      "Includes carrying strap",
+      "Easy to clean"
+    ],
+    "inStock": true,
+    "brand": "ZenFit"
+  },
+  {
+    "id": "10",
+    "name": "Dumbbells Set",
+    "price": 149.99,
+    "originalPrice": 199.99,
+    "category": "Sports",
+    "categoryId": "sports",
+    "rating": 4.7,
+    "reviews": 534,
+    "image": "https://images.pexels.com/photos/3757376/pexels-photo-3757376.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/3757376/pexels-photo-3757376.jpeg",
+      "https://images.pexels.com/photos/3490348/pexels-photo-3490348.jpeg"
+    ],
+    "description": "Build strength at home with this adjustable dumbbell set featuring multiple weight options and a compact storage rack.",
+    "features": [
+      "Adjustable weights 5-50 lbs",
+      "Compact storage rack",
+      "Anti-roll design",
+      "Durable construction",
+      "Easy weight adjustment"
+    ],
+    "inStock": true,
+    "brand": "PowerFit"
+  },
+  {
+    "id": "11",
+    "name": "Smart Home Security Camera",
+    "price": 129.99,
+    "originalPrice": 179.99,
+    "category": "Electronics",
+    "categoryId": "electronics",
+    "rating": 4.5,
+    "reviews": 1876,
+    "image": "https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg"
+    ],
+    "description": "Keep your home secure with this smart security camera featuring 1080p HD video, night vision, and motion detection.",
+    "features": [
+      "1080p HD video",
+      "Night vision",
+      "Motion detection alerts",
+      "Two-way audio",
+      "Cloud storage compatible"
+    ],
+    "inStock": true,
+    "brand": "SecureHome"
+  },
+  {
+    "id": "12",
+    "name": "Minimalist Desk Lamp",
+    "price": 39.99,
+    "originalPrice": 59.99,
+    "category": "Furniture",
+    "categoryId": "furniture",
+    "rating": 4.4,
+    "reviews": 321,
+    "image": "https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg",
+    "images": [
+      "https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg"
+    ],
+    "description": "Illuminate your workspace with this sleek LED desk lamp featuring adjustable brightness and color temperature.",
+    "features": [
+      "LED energy efficient",
+      "Adjustable brightness",
+      "Multiple color temperatures",
+      "USB charging port",
+      "Touch control"
+    ],
+    "inStock": true,
+    "brand": "BrightSpace"
+  }
+]

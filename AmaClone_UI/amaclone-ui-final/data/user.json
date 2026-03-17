@@ -1,0 +1,32 @@
+{
+  "id": "user-001",
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "avatar": "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg",
+  "phone": "+1 (555) 123-4567",
+  "memberSince": "2023-01-15",
+  "addresses": [
+    {
+      "id": "addr-001",
+      "isDefault": true,
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001",
+      "country": "USA",
+      "phone": "+1 (555) 123-4567"
+    },
+    {
+      "id": "addr-002",
+      "isDefault": false,
+      "name": "John Doe",
+      "street": "456 Oak Avenue",
+      "city": "Brooklyn",
+      "state": "NY",
+      "zip": "11201",
+      "country": "USA",
+      "phone": "+1 (555) 987-6543"
+    }
+  ]
+}
