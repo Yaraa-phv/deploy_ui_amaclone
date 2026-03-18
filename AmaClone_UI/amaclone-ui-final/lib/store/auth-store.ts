@@ -32,6 +32,15 @@ export const useAuthStore = create<AuthStore>()(
         });
       },
 
+      initializeAuth: () => {
+        if (typeof window !== 'undefined') {
+          const token = localStorage.getItem('token');
+          if (token) {
+            set({ token, isLoggedIn: true });
+          }
+        }
+      },
+
       logout: () => {
         if (typeof window !== 'undefined') {
           localStorage.removeItem('token');
