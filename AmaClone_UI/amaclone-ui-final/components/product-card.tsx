@@ -38,13 +38,14 @@ export function ProductCard({ product }: ProductCardProps) {
       router.push('/login');
       return;
     }
+
     await addToCart({
       productId: product.id,
-      id: product.id,
       name: product.name,
       price: product.price,
       image: product.image || '',
       inStock: product.inStock ?? true,
+      quantity: 1,
     });
     toast.success('Added to cart!');
   };
@@ -62,7 +63,6 @@ export function ProductCard({ product }: ProductCardProps) {
     } else {
       await addToWishlist({
         productId: product.id,
-        id: product.id,
         name: product.name,
         price: product.price,
         originalPrice: product.originalPrice,

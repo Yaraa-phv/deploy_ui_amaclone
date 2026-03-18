@@ -52,7 +52,7 @@ export const useWishlistStore = create<WishlistStore>()((set, get) => ({
   addItem: async (item) => {
     try {
       await wishlistApi.add({
-        productId: item.productId || item.id,
+        productId: item.productId!,
         name: item.name,
         price: item.price,
         originalPrice: item.originalPrice,

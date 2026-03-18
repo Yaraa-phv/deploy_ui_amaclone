@@ -55,7 +55,7 @@ export const useCartStore = create<CartStore>()((set, get) => ({
   addItem: async (item) => {
     try {
       await cartApi.add({
-        productId: item.productId || item.id,
+        productId: item.productId!,
         name: item.name,
         price: item.price,
         image: item.image,

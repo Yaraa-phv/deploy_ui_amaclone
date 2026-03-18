@@ -25,8 +25,20 @@ export default function WishlistPage() {
   }, [isLoggedIn]);
 
   const handleMoveToCart = async (item: any) => {
-    if (!isLoggedIn) { router.push('/login'); return; }
-    await addToCart({ productId: item.productId, id: item.productId, name: item.name, price: item.price, image: item.image, inStock: item.inStock });
+    if (!isLoggedIn) {
+      router.push('/login');
+      return;
+    }
+
+    await addToCart({
+      productId: item.productId,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      inStock: item.inStock ?? true,
+      quantity: 1,
+    });
+
     await removeItem(item.productId);
     toast.success('Moved to cart!');
   };
