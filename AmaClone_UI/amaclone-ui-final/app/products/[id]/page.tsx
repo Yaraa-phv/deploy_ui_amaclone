@@ -77,7 +77,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   const handleAddToCart = async () => {
     if (!isLoggedIn) { toast.error('Please sign in to add items to cart'); router.push('/login'); return; }
     for (let i = 0; i < quantity; i++) {
-      await addToCart({ productId: product.id, id: product.id, name: product.name, price: product.price, image: product.image || '', inStock: product.inStock ?? true });
+      await addToCart({ productId: product.id, name: product.name, price: product.price, image: product.image || '', inStock: product.inStock ?? true, quantity: 1 });
     }
     toast.success(`Added ${quantity} item(s) to cart!`);
   };
@@ -88,7 +88,7 @@ export default function ProductDetailPage({ params }: PageProps) {
       await removeFromWishlist(product.id);
       toast.success('Removed from wishlist');
     } else {
-      await addToWishlist({ productId: product.id, id: product.id, name: product.name, price: product.price, originalPrice: product.originalPrice, image: product.image || '', rating: product.rating || 0, inStock: product.inStock ?? true });
+      await addToWishlist({ productId: product.id, name: product.name, price: product.price, originalPrice: product.originalPrice, image: product.image || '', rating: product.rating || 0, inStock: product.inStock ?? true });
       toast.success('Added to wishlist!');
     }
   };
