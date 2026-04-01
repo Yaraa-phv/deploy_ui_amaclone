@@ -1,8 +1,93 @@
+import {
+  sampleAuthLogin,
+  sampleAuthRegister,
+  sampleCartAdd,
+  sampleCartClear,
+  sampleCartGet,
+  sampleCartRemove,
+  sampleCartUpdate,
+  sampleCategoriesGetAll,
+  sampleOrderCreate,
+  sampleOrderGetById,
+  sampleOrderUpdateStatus,
+  sampleOrdersAll,
+  sampleOrdersMyOrders,
+  sampleProductCreate,
+  sampleProductDelete,
+  sampleProductGetById,
+  sampleProductsGetAll,
+  sampleProductsMyListings,
+  sampleProductUpdate,
+  sampleReviewCreate,
+  sampleReviewsByProduct,
+  sampleUserGetById,
+  sampleUserUpdate,
+  sampleWishlistAdd,
+  sampleWishlistCheck,
+  sampleWishlistGet,
+  sampleWishlistRemove,
+} from '@/lib/sample-data';
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://amaclone-etgx.onrender.com/api';
+
+/** When true, never calls the network; uses bundled JSON + local demo session only. */
+function useSampleDataOnly(): boolean {
+  return process.env.NEXT_PUBLIC_USE_SAMPLE_DATA_ONLY === 'true';
+}
+
+/** When not false, failed API calls fall back to sample data (default: enabled for demos). */
+function apiSampleFallbackEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_API_SAMPLE_FALLBACK !== 'false';
+}
 
 function getToken(): string | null {
   if (typeof window === 'undefined') return null;
   return localStorage.getItem('token');
+}
+
+function getPersistedAuthUserId(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const raw = localStorage.getItem('auth-storage');
+    if (!raw) return undefined;
+    const p = JSON.parse(raw);
+    return p?.state?.user?.id as string | undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function getPersistedAuthUserName(): string {
+  if (typeof window === 'undefined') return 'Guest';
+  try {
+    const raw = localStorage.getItem('auth-storage');
+    if (!raw) return 'Guest';
+    const p = JSON.parse(raw);
+    return (p?.state?.user?.name as string) || 'Guest';
+  } catch {
+    return 'Guest';
+  }
+}
+
+/** Thrown for non-OK HTTP responses so we can avoid sample fallback on auth/client errors. */
+export class ApiHttpError extends Error {
+  constructor(
+    public status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = 'ApiHttpError';
+  }
+}
+
+function isRecoverableApiFailure(e: unknown): boolean {
+  if (e instanceof TypeError) return true;
+  if (e instanceof ApiHttpError) {
+    return e.status >= 500 || e.status === 408 || e.status === 429;
+  }
+  const msg = e instanceof Error ? e.message : String(e);
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return true;
+  return false;
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -13,122 +98,354 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  let res: Response;
+  try {
+    res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  } catch (e) {
+    throw e instanceof Error ? e : new Error('Network error');
+  }
 
   if (res.status === 204) return null as T;
   if (!res.ok) {
     const err = await res.text();
-    throw new Error(err || `Request failed: ${res.status}`);
+    throw new ApiHttpError(res.status, err || `Request failed: ${res.status}`);
   }
   return res.json();
+}
+
+async function tryOrSample<T>(
+  apiCall: () => Promise<T>,
+  sampleCall: () => T | Promise<T>
+): Promise<T> {
+  if (typeof window !== 'undefined' && useSampleDataOnly()) {
+    return sampleCall();
+  }
+  try {
+    return await apiCall();
+  } catch (e) {
+    if (
+      typeof window !== 'undefined' &&
+      apiSampleFallbackEnabled() &&
+      isRecoverableApiFailure(e)
+    ) {
+      return sampleCall();
+    }
+    throw e instanceof Error ? e : new Error('Request failed');
+  }
+}
+
+async function tryAuthOrSample(
+  apiCall: () => Promise<AuthResponse>,
+  sampleCall: () => AuthResponse
+): Promise<AuthResponse> {
+  if (typeof window !== 'undefined' && useSampleDataOnly()) {
+    return sampleCall();
+  }
+  try {
+    return await apiCall();
+  } catch (e) {
+    if (e instanceof ApiHttpError && (e.status === 400 || e.status === 401 || e.status === 403 || e.status === 409)) {
+      throw e;
+    }
+    if (typeof window !== 'undefined' && apiSampleFallbackEnabled() && isRecoverableApiFailure(e)) {
+      return sampleCall();
+    }
+    throw e instanceof Error ? e : new Error('Request failed');
+  }
 }
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
 export const authApi = {
   login: (email: string, password: string) =>
-    request<AuthResponse>('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    }),
+    tryAuthOrSample(
+      () =>
+        request<AuthResponse>('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        }),
+      () => sampleAuthLogin(email, password)
+    ),
   register: (data: RegisterData) =>
-    request<AuthResponse>('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    }),
+    tryAuthOrSample(
+      () =>
+        request<AuthResponse>('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      () => sampleAuthRegister(data)
+    ),
 };
 
 // ── Products ──────────────────────────────────────────────────────────────────
 export const productsApi = {
   getAll: (params?: Record<string, string>) => {
     const qs = params ? '?' + new URLSearchParams(params).toString() : '';
-    return request<Product[]>(`/products${qs}`);
+    return tryOrSample(
+      () => request<Product[]>(`/products${qs}`),
+      () => sampleProductsGetAll(params)
+    );
   },
-  getById: (id: string) => request<Product>(`/products/${id}`),
+  getById: (id: string) =>
+    tryOrSample(
+      () => request<Product>(`/products/${id}`),
+      () => sampleProductGetById(id)
+    ),
   getByCategory: (categoryId: string) =>
-    request<Product[]>(`/products/category/${categoryId}`),
-  getMyListings: () => request<Product[]>('/products/my-listings'),
+    tryOrSample(
+      () => request<Product[]>(`/products/category/${categoryId}`),
+      () => sampleProductsGetAll({ categoryId })
+    ),
+  getMyListings: () =>
+    tryOrSample(
+      () => request<Product[]>('/products/my-listings'),
+      () => sampleProductsMyListings()
+    ),
   create: (product: Partial<Product>) =>
-    request<Product>('/products', { method: 'POST', body: JSON.stringify(product) }),
+    tryOrSample(
+      () => request<Product>('/products', { method: 'POST', body: JSON.stringify(product) }),
+      () => sampleProductCreate(product)
+    ),
   update: (id: string, product: Partial<Product>) =>
-    request<Product>(`/products/${id}`, { method: 'PUT', body: JSON.stringify(product) }),
-  delete: (id: string) => request<void>(`/products/${id}`, { method: 'DELETE' }),
+    tryOrSample(
+      () =>
+        request<Product>(`/products/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(product),
+        }),
+      () => sampleProductUpdate(id, product)
+    ),
+  delete: (id: string) =>
+    tryOrSample(
+      () => request<void>(`/products/${id}`, { method: 'DELETE' }),
+      () => {
+        sampleProductDelete(id);
+      }
+    ),
 };
 
 // ── Categories ────────────────────────────────────────────────────────────────
 export const categoriesApi = {
-  getAll: () => request<Category[]>('/categories'),
-  getById: (id: string) => request<Category>(`/categories/${id}`),
+  getAll: () =>
+    tryOrSample(
+      () => request<Category[]>('/categories'),
+      () => sampleCategoriesGetAll()
+    ),
+  getById: (id: string) =>
+    tryOrSample(
+      () => request<Category>(`/categories/${id}`),
+      () => {
+        const c = sampleCategoriesGetAll().find((x) => x.id === id);
+        if (!c) throw new Error('Category not found');
+        return c;
+      }
+    ),
   create: (category: Partial<Category>) =>
-    request<Category>('/categories', { method: 'POST', body: JSON.stringify(category) }),
+    tryOrSample(
+      () =>
+        request<Category>('/categories', {
+          method: 'POST',
+          body: JSON.stringify(category),
+        }),
+      () => ({ id: `cat-${Date.now()}`, name: category.name || '', ...category } as Category)
+    ),
   update: (id: string, category: Partial<Category>) =>
-    request<Category>(`/categories/${id}`, { method: 'PUT', body: JSON.stringify(category) }),
-  delete: (id: string) => request<void>(`/categories/${id}`, { method: 'DELETE' }),
+    tryOrSample(
+      () =>
+        request<Category>(`/categories/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(category),
+        }),
+      () => {
+        const c = sampleCategoriesGetAll().find((x) => x.id === id);
+        if (!c) throw new Error('Category not found');
+        return { ...c, ...category, id };
+      }
+    ),
+  delete: (id: string) =>
+    tryOrSample(
+      () => request<void>(`/categories/${id}`, { method: 'DELETE' }),
+      () => {
+        void id;
+      }
+    ),
 };
 
 // ── Reviews ───────────────────────────────────────────────────────────────────
 export const reviewsApi = {
   getByProduct: (productId: string) =>
-    request<Review[]>(`/reviews/product/${productId}`),
-  create: (review: Partial<Review>) =>
-    request<Review>('/reviews', { method: 'POST', body: JSON.stringify(review) }),
+    tryOrSample(
+      () => request<Review[]>(`/reviews/product/${productId}`),
+      () => sampleReviewsByProduct(productId)
+    ),
+  create: (review: Partial<Review> & { productId: string }) =>
+    tryOrSample(
+      () => request<Review>('/reviews', { method: 'POST', body: JSON.stringify(review) }),
+      () => sampleReviewCreate(review, getPersistedAuthUserName())
+    ),
   update: (id: string, review: Partial<Review>) =>
-    request<Review>(`/reviews/${id}`, { method: 'PUT', body: JSON.stringify(review) }),
-  delete: (id: string) => request<void>(`/reviews/${id}`, { method: 'DELETE' }),
+    tryOrSample(
+      () =>
+        request<Review>(`/reviews/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(review),
+        }),
+      () => ({ id, ...review } as Review)
+    ),
+  delete: (id: string) =>
+    tryOrSample(
+      () => request<void>(`/reviews/${id}`, { method: 'DELETE' }),
+      () => {
+        void id;
+      }
+    ),
 };
 
 // ── Cart ──────────────────────────────────────────────────────────────────────
 export const cartApi = {
-  get: () => request<CartItemDTO[]>('/cart'),
+  get: () =>
+    tryOrSample(
+      () => request<CartItemDTO[]>('/cart'),
+      () => sampleCartGet()
+    ),
   add: (item: AddToCartRequest) =>
-    request<CartItemDTO>('/cart', { method: 'POST', body: JSON.stringify(item) }),
+    tryOrSample(
+      () =>
+        request<CartItemDTO>('/cart', {
+          method: 'POST',
+          body: JSON.stringify(item),
+        }),
+      () => sampleCartAdd(item)
+    ),
   update: (productId: string, quantity: number) =>
-    request<CartItemDTO>(`/cart/${productId}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ quantity }),
-    }),
+    tryOrSample(
+      () =>
+        request<CartItemDTO>(`/cart/${productId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ quantity }),
+        }),
+      () => sampleCartUpdate(productId, quantity)
+    ),
   remove: (productId: string) =>
-    request<void>(`/cart/${productId}`, { method: 'DELETE' }),
-  clear: () => request<void>('/cart', { method: 'DELETE' }),
+    tryOrSample(
+      () => request<void>(`/cart/${productId}`, { method: 'DELETE' }),
+      () => {
+        sampleCartRemove(productId);
+      }
+    ),
+  clear: () =>
+    tryOrSample(
+      () => request<void>('/cart', { method: 'DELETE' }),
+      () => {
+        sampleCartClear();
+      }
+    ),
 };
 
 // ── Wishlist ──────────────────────────────────────────────────────────────────
 export const wishlistApi = {
-  get: () => request<WishlistItemDTO[]>('/wishlist'),
+  get: () =>
+    tryOrSample(
+      () => request<WishlistItemDTO[]>('/wishlist'),
+      () => sampleWishlistGet()
+    ),
   add: (item: AddToWishlistRequest) =>
-    request<WishlistItemDTO>('/wishlist', { method: 'POST', body: JSON.stringify(item) }),
+    tryOrSample(
+      () =>
+        request<WishlistItemDTO>('/wishlist', {
+          method: 'POST',
+          body: JSON.stringify(item),
+        }),
+      () => sampleWishlistAdd(item)
+    ),
   remove: (productId: string) =>
-    request<void>(`/wishlist/${productId}`, { method: 'DELETE' }),
+    tryOrSample(
+      () => request<void>(`/wishlist/${productId}`, { method: 'DELETE' }),
+      () => {
+        sampleWishlistRemove(productId);
+      }
+    ),
   check: (productId: string) =>
-    request<{ inWishlist: boolean }>(`/wishlist/${productId}/check`),
+    tryOrSample(
+      () => request<{ inWishlist: boolean }>(`/wishlist/${productId}/check`),
+      () => sampleWishlistCheck(productId)
+    ),
 };
 
 // ── Orders ────────────────────────────────────────────────────────────────────
 export const ordersApi = {
   getAll: (status?: string) => {
     const qs = status ? `?status=${status}` : '';
-    return request<Order[]>(`/orders${qs}`);
+    return tryOrSample(
+      () => request<Order[]>(`/orders${qs}`),
+      () => {
+        let list = sampleOrdersAll();
+        if (status) list = list.filter((o) => o.status === status);
+        return list;
+      }
+    );
   },
-  getMyOrders: () => request<Order[]>('/orders/my-orders'),
-  getById: (id: string) => request<Order>(`/orders/${id}`),
+  getMyOrders: () =>
+    tryOrSample(
+      () => request<Order[]>('/orders/my-orders'),
+      () => {
+        const uid = getPersistedAuthUserId() || 'user-001';
+        return sampleOrdersMyOrders(uid);
+      }
+    ),
+  getById: (id: string) =>
+    tryOrSample(
+      () => request<Order>(`/orders/${id}`),
+      () => sampleOrderGetById(id)
+    ),
   create: (order: Partial<Order>) =>
-    request<Order>('/orders', { method: 'POST', body: JSON.stringify(order) }),
+    tryOrSample(
+      () => request<Order>('/orders', { method: 'POST', body: JSON.stringify(order) }),
+      () =>
+        sampleOrderCreate({
+          ...order,
+          userId: getPersistedAuthUserId(),
+        })
+    ),
   updateStatus: (id: string, status: string) =>
-    request<Order>(`/orders/${id}/status`, {
-      method: 'PATCH',
-      body: JSON.stringify(status),
-    }),
+    tryOrSample(
+      () =>
+        request<Order>(`/orders/${id}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify(status),
+        }),
+      () => sampleOrderUpdateStatus(id, status)
+    ),
 };
 
 // ── Users ─────────────────────────────────────────────────────────────────────
 export const usersApi = {
-  getById: (id: string) => request<UserDTO>(`/users/${id}`),
+  getById: (id: string) =>
+    tryOrSample(
+      () => request<UserDTO>(`/users/${id}`),
+      () => sampleUserGetById(id)
+    ),
   update: (id: string, user: Partial<UserDTO>) =>
-    request<UserDTO>(`/users/${id}`, { method: 'PUT', body: JSON.stringify(user) }),
+    tryOrSample(
+      () =>
+        request<UserDTO>(`/users/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(user),
+        }),
+      () => sampleUserUpdate(id, user)
+    ),
   addAddress: (id: string, address: Address) =>
-    request<UserDTO>(`/users/${id}/addresses`, {
-      method: 'POST',
-      body: JSON.stringify(address),
-    }),
+    tryOrSample(
+      () =>
+        request<UserDTO>(`/users/${id}/addresses`, {
+          method: 'POST',
+          body: JSON.stringify(address),
+        }),
+      () => {
+        const u = sampleUserGetById(id);
+        const nextAddr = [...(u.addresses || []), { ...address, id: `addr-${Date.now()}` }];
+        return sampleUserUpdate(id, { addresses: nextAddr });
+      }
+    ),
 };
 
 // ── Types ─────────────────────────────────────────────────────────────────────
